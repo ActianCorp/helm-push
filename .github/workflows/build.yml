@@ -14,7 +14,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
       - name: setup go environment
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v6 # see @v7 w/ github.com/actions/setup-go/issues/834
         with:
           go-version: "1.27"
           check-latest: true

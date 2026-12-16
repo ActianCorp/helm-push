@@ -14,9 +14,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
       - name: setup go environment
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7 # see @v7 w/ github.com/actions/setup-go/issues/834
         with:
-          go-version: "1.27"
+          go-version: "1.27.x"
+          check-latest: true
+          cache: false
       - name: run unit tests
         run: sudo pip install --ignore-installed packaging virtualenv && make test
       - name: build binary
